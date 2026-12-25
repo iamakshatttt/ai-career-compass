@@ -17,6 +17,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/common/BrandLogo';
+import { SoundToggle } from '@/components/common/SoundToggle';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
@@ -97,6 +98,7 @@ export function LandingPage() {
             <Link to="/comparison" className="hover:text-white transition-colors">Compare Routes</Link>
           </nav>
           <div className="flex items-center gap-2.5">
+            <SoundToggle />
             {user ? (
               <Link to="/dashboard">
                 <Button variant="brand" size="sm">

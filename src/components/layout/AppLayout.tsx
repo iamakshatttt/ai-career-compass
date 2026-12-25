@@ -23,6 +23,7 @@ import {
 import { useAuth } from '@/contexts/AuthContext';
 import { BrandLogo } from '@/components/common/BrandLogo';
 import { BackendStatusBanner } from '@/components/common/BackendStatusBanner';
+import { SoundToggle } from '@/components/common/SoundToggle';
 import { cn, initials } from '@/lib/utils';
 
 interface NavSection {
@@ -217,6 +218,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2.5">
+            <SoundToggle />
             <Link
               to="/chat"
               className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-navy-50 px-3 py-1.5 text-xs font-semibold text-navy-900 hover:bg-navy-100 border border-navy-100"
