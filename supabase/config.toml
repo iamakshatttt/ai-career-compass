@@ -1,0 +1,21 @@
+project_id = "ai-career-compass"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[auth]
+enabled = true
+port = 54324
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["https://*.vercel.app", "http://localhost:5173"]
+enable_signup = true
+
+[functions.generate-career-report]
+verify_jwt = true
+
+[functions.ai-career-chat]
+verify_jwt = true
