@@ -20,11 +20,11 @@ import { useCareerData } from '@/contexts/CareerDataContext';
 import { cn } from '@/lib/utils';
 
 const PATHWAY_CHART_META: Record<string, { dataKey: string; label: string; color: string }> = {
-  'pathway-btech': { dataKey: 'BTech', label: 'Degree', color: '#f5c518' },
-  'pathway-diploma': { dataKey: 'Diploma', label: 'Diploma', color: '#38bdf8' },
-  'pathway-iti': { dataKey: 'ITI', label: 'ITI (CTS)', color: '#2dd4bf' },
-  'pathway-naps': { dataKey: 'NAPS', label: 'Apprenticeship (NAPS)', color: '#fb923c' },
-  'pathway-sidh': { dataKey: 'SIDH', label: 'Skill Cert (SIDH)', color: '#a78bfa' },
+  'pathway-btech': { dataKey: 'BTech', label: 'Degree', color: '#f5f5f7' },
+  'pathway-diploma': { dataKey: 'Diploma', label: 'Diploma', color: '#818cf8' },
+  'pathway-iti': { dataKey: 'ITI', label: 'ITI (CTS)', color: '#34d399' },
+  'pathway-naps': { dataKey: 'NAPS', label: 'Apprenticeship (NAPS)', color: '#38bdf8' },
+  'pathway-sidh': { dataKey: 'SIDH', label: 'Skill Cert (SIDH)', color: '#fbbf24' },
 };
 
 export function ComparisonPage() {

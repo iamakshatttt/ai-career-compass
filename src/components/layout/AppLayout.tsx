@@ -83,15 +83,15 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#080a0f] border-r border-[#1f2636] text-slate-200">
-      <div className="flex h-16 items-center justify-between border-b border-[#1f2636] px-5">
+    <div className="flex h-full flex-col bg-[#06070d]/82 backdrop-blur-xl border-r border-white/[0.08] text-[#d4d4d8]">
+      <div className="flex h-16 items-center justify-between border-b border-white/[0.07] px-5">
         <Link to="/" onClick={() => setSidebarOpen(false)}>
           <BrandLogo dark />
         </Link>
         <button
           type="button"
           onClick={() => setSidebarOpen(false)}
-          className="rounded-lg p-1.5 text-slate-400 hover:bg-[#161c28] hover:text-[#f5c518] lg:hidden"
+          className="rounded-lg p-1.5 text-[#a1a1aa] hover:bg-white/[0.06] hover:text-white lg:hidden"
           aria-label="Close navigation menu"
         >
           <X className="h-5 w-5" />
@@ -101,7 +101,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <nav className="min-h-0 flex-1 overflow-y-auto px-3 py-3 space-y-3.5">
         {NAV_SECTIONS.map((section) => (
           <div key={section.title}>
-            <div className="px-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-[#6b7b93]">
+            <div className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#71717a]">
               {section.title}
             </div>
             <div className="space-y-0.5">
@@ -117,11 +117,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     className={cn(
                       'flex items-center gap-2.5 rounded-xl px-3 py-1.5 text-[13px] font-medium transition-all',
                       isActive
-                        ? 'bg-gradient-to-r from-[#f5c518] to-[#eab308] text-[#06070a] font-bold shadow-[0_0_18px_-4px_rgba(245,197,24,0.45)]'
-                        : 'text-slate-300 hover:bg-[#141925] hover:text-[#fde047]'
+                        ? 'bg-gradient-to-r from-[#6366f1]/25 to-[#818cf8]/10 text-white border border-[#818cf8]/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
+                        : 'text-[#a1a1aa] hover:bg-white/[0.05] hover:text-[#f5f5f7] border border-transparent'
                     )}
                   >
-                    {item.icon}
+                    <span className={isActive ? 'text-[#a5b4fc]' : ''}>{item.icon}</span>
                     <span>{item.label}</span>
                   </NavLink>
                 );
@@ -131,24 +131,24 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         ))}
       </nav>
 
-      <div className="border-t border-[#1f2636] bg-[#06080c] p-3 space-y-2">
+      <div className="border-t border-white/[0.07] bg-[#060608] p-3 space-y-2">
         {user ? (
           <>
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#f5c518]/15 text-xs font-bold text-[#fde047] border border-[#f5c518]/35">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#6366f1]/20 text-xs font-semibold text-[#c7d2fe] border border-[#818cf8]/30">
                 {initials(profile?.full_name || user.email)}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-semibold text-white">
+                <p className="truncate text-xs font-semibold text-[#f5f5f7]">
                   {profile?.full_name || 'Student'}
                 </p>
-                <p className="truncate text-[11px] text-slate-400 capitalize">{profile?.role || 'student'} account</p>
+                <p className="truncate text-[11px] text-[#71717a] capitalize">{profile?.role || 'student'} account</p>
               </div>
             </div>
             <button
               type="button"
               onClick={handleLogout}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#2b3548] bg-[#121722] px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-[#f5c518]/40 hover:text-[#fde047]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#d4d4d8] hover:bg-white/[0.07] hover:text-white"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign Out
@@ -158,14 +158,14 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="space-y-1.5">
             <Link
               to="/login"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#f5c518] px-3 py-1.5 text-xs font-bold text-[#06070a] hover:bg-[#facc15] shadow-glow-sm"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#f5f5f7] px-3 py-1.5 text-xs font-semibold text-[#050507] hover:bg-white"
             >
               <LogIn className="h-3.5 w-3.5" />
               Sign In
             </Link>
             <Link
               to="/register"
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#2b3548] bg-[#111621] px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-[#f5c518]/40 hover:text-[#fde047]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#d4d4d8] hover:bg-white/[0.07] hover:text-white"
             >
               Create Account
             </Link>
@@ -176,7 +176,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-[#06070a] flex">
+    <div className="min-h-screen bg-transparent flex">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col no-print">
         {sidebarContent}
@@ -197,7 +197,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
       {/* Main Content */}
       <div className="flex flex-1 flex-col lg:pl-64 min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#1f2636] bg-[#0a0d14]/90 px-4 backdrop-blur-md sm:px-6 lg:px-8 no-print">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-white/[0.08] bg-[#05060c]/65 px-4 backdrop-blur-xl sm:px-6 lg:px-8 no-print">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -232,7 +232,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           {children}
         </main>
 
-        <footer className="border-t border-[#1f2636] bg-[#080a0f] px-4 py-4 text-center text-xs text-slate-500 sm:px-6 lg:px-8 no-print">
+        <footer className="border-t border-white/[0.08] bg-[#04050b]/60 backdrop-blur-md px-4 py-4 text-center text-xs text-[#71717a] sm:px-6 lg:px-8 no-print">
           AI Career Compass • Recommendations are exploratory guidance for student-family discussion, not final decisions or guaranteed outcomes.
         </footer>
       </div>

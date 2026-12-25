@@ -154,12 +154,12 @@ export function AdminDashboardPage() {
               <CardContent>
                 <div className="h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={activeStats.top_categories} margin={{ top: 10, right: 12, left: -18, bottom: 16 }}>
+                    <BarChart data={activeStats.top_categories} margin={{ top: 10, right: 12, left: -18, bottom: 28 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                      <XAxis dataKey="category" tick={{ fontSize: 11, fill: '#475569' }} />
+                      <XAxis dataKey="category" interval={0} angle={-14} textAnchor="end" tick={{ fontSize: 10.5, fill: '#94a3b8' }} />
                       <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
                       <Tooltip contentStyle={{ borderRadius: '12px', fontSize: '12px' }} />
-                      <Bar dataKey="count" name="Recommendations" fill="#f5c518" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="count" name="Recommendations" fill="#818cf8" radius={[6, 6, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -182,8 +182,8 @@ export function AdminDashboardPage() {
                       <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#475569' }} />
                       <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
                       <Tooltip contentStyle={{ borderRadius: '12px', fontSize: '12px' }} />
-                      <Bar dataKey="assessments" name="Assessments" fill="#f5c518" radius={[4, 4, 0, 0]} />
-                      <Bar dataKey="reports" name="AI Reports" fill="#2dd4bf" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="assessments" name="Assessments" fill="#f5f5f7" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="reports" name="AI Reports" fill="#818cf8" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

@@ -1,6 +1,8 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { CareerDataProvider } from '@/contexts/CareerDataContext';
+import { CustomCursor } from '@/components/common/CustomCursor';
+import { GalaxyBackground } from '@/components/common/GalaxyBackground';
 
 import { LandingPage } from '@/pages/LandingPage';
 import { RegisterPage } from '@/pages/RegisterPage';
@@ -24,7 +26,10 @@ export default function App() {
   return (
     <AuthProvider>
       <CareerDataProvider>
-        <BrowserRouter>
+        <GalaxyBackground />
+        <CustomCursor />
+        <div className="relative z-10 min-h-screen">
+          <BrowserRouter>
           <Routes>
             {/* 1. Landing Page */}
             <Route path="/" element={<LandingPage />} />
@@ -65,6 +70,7 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </BrowserRouter>
+        </div>
       </CareerDataProvider>
     </AuthProvider>
   );

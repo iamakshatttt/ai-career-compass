@@ -83,9 +83,9 @@ export function LandingPage() {
   const { user } = useAuth();
 
   return (
-    <div className="min-h-screen bg-[#06070a] text-slate-100">
+    <div className="min-h-screen bg-transparent text-[#f5f5f7]">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-[#1f2636] bg-[#07090e]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#04050b]/60 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/">
             <BrandLogo dark />
@@ -124,160 +124,176 @@ export function LandingPage() {
 
       {/* Hero Section */}
       <main>
-      <section className="relative overflow-hidden bg-navy-mesh text-white border-b border-[#1f2636]">
-        {/* Custom Gotham Skyline & Bat-Signal Spotlight SVG Graphic */}
-        <svg
-          viewBox="0 0 1440 520"
-          preserveAspectRatio="xMidYMax slice"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-90"
-        >
-          <defs>
-            <radialGradient id="batSignalGlow" cx="76%" cy="18%" r="48%">
-              <stop offset="0%" stopColor="#f5c518" stopOpacity="0.34" />
-              <stop offset="35%" stopColor="#f5c518" stopOpacity="0.11" />
-              <stop offset="100%" stopColor="#06070a" stopOpacity="0" />
-            </radialGradient>
-            <linearGradient id="beamGrad" x1="58%" y1="100%" x2="78%" y2="0%">
-              <stop offset="0%" stopColor="#f5c518" stopOpacity="0.0" />
-              <stop offset="45%" stopColor="#f5c518" stopOpacity="0.09" />
-              <stop offset="100%" stopColor="#f5c518" stopOpacity="0.22" />
-            </linearGradient>
-            <linearGradient id="cityFade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#141a28" />
-              <stop offset="100%" stopColor="#050608" />
-            </linearGradient>
-          </defs>
-          {/* Ambient glow & spotlight beam */}
-          <rect width="1440" height="520" fill="url(#batSignalGlow)" />
-          <polygon points="780,520 845,520 1245,0 1005,0" fill="url(#beamGrad)" className="animate-pulse-signal" />
-          {/* Signal emblem floating subtly inside spotlight */}
-          <g transform="translate(1070, 52) scale(2.1)" opacity="0.22" fill="#f5c518">
-            <circle cx="18" cy="12" r="18" fill="none" stroke="#f5c518" strokeWidth="0.9" opacity="0.55" />
-            <path d="M18 3.5 20.4 7.6c2.2-.2 4.3-1.2 5.6-2.7.4 2.8 2 4.9 5.1 5.4-2.1 1.4-3.3 3.4-3.6 6-2-1.6-3.9-1.9-5.5-.7-1.3 1-2.2 2.8-4 5-1.7-2.2-2.6-4-4-5-1.6-1.2-3.5-.9-5.5.7-.3-2.6-1.5-4.6-3.6-6 3.1-.5 4.7-2.6 5.1-5.4 1.3 1.5 3.4 2.5 5.6 2.7L18 3.5Z" />
-          </g>
-          {/* Far Gotham skyline silhouette */}
-          <path
-            d="M0 520V385h45v-42h28v42h38v-75h52v75h30v-28h46v28h28v-112h24v-24h16v24h22v112h36v-64h58v64h26v-92h42v92h34v-45h48v45h22v-128h30v-26h10v-26h6v26h10v26h30v128h42v-58h52v58h24v-88h40v88h36v-115h46v-20h20v135h32v-55h54v55h28v-96h38v96h44v-72h50v72h42v-108h56v108h54v-66h58v135H0Z"
-            fill="url(#cityFade)"
-            opacity="0.72"
-          />
-          {/* Foreground dark towers with tiny warm gold windows */}
-          <path
-            d="M0 520V435h82v-65h64v65h48v-105h72v105h56v-42h84v42h64v-88h74v88h90v-54h68v54h80v-122h52v-22h22v144h66v-68h88v68h74v-94h76v94h90v-118h70v118h118v85H0Z"
-            fill="#07090e"
-          />
-          <g fill="#f5c518" opacity="0.35">
-            <rect x="214" y="352" width="5" height="6" />
-            <rect x="228" y="352" width="5" height="6" />
-            <rect x="214" y="370" width="5" height="6" />
-            <rect x="520" y="370" width="5" height="6" />
-            <rect x="534" y="370" width="5" height="6" />
-            <rect x="852" y="330" width="5" height="6" />
-            <rect x="852" y="346" width="5" height="6" />
-            <rect x="1152" y="356" width="6" height="6" />
-            <rect x="1166" y="356" width="6" height="6" />
-            <rect x="1296" y="340" width="5" height="6" />
-            <rect x="1310" y="340" width="5" height="6" />
-          </g>
-        </svg>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#06070a] via-[#06070a]/75 to-transparent" />
-        <div className="pointer-events-none absolute inset-0 bg-gotham-grid opacity-45" />
+      <section className="relative overflow-hidden bg-navy-mesh text-white border-b border-white/[0.07]">
+        {/* Subtle Minimal Grid & Soft Bottom Fade over Live Galaxy Canvas */}
+        <div className="pointer-events-none absolute inset-0 bg-minimal-grid opacity-45" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#04050c]/40" />
+
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7 space-y-6 animate-fade-up">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#f5c518]/35 bg-[#f5c518]/10 px-3.5 py-1.5 text-xs font-semibold text-[#fde047] backdrop-blur">
-                <Sparkles className="h-3.5 w-3.5 text-[#f5c518]" />
+            <div className="lg:col-span-6 space-y-6 animate-fade-up">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-[#d4d4d8] backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#818cf8] shadow-[0_0_8px_#818cf8]" />
                 AI Career Counselling & Family Decision Support
               </div>
-              <h1 className="font-display text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-[54px] text-white">
-                Clear, honest career guidance for{' '}
-                <span className="bg-gradient-to-r from-[#fef08a] via-[#f5c518] to-[#f59e0b] bg-clip-text text-transparent">
-                  students & families.
-                </span>
+              <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-[58px] text-[#f5f5f7]">
+                Clarity for every{' '}
+                <span className="bg-gradient-to-r from-white via-[#c7d2fe] to-[#818cf8] bg-clip-text text-transparent">
+                  student & family
+                </span>{' '}
+                decision.
               </h1>
-              <p className="max-w-2xl text-base text-slate-300 leading-relaxed sm:text-lg">
-                AI Career Compass helps Indian students discover well-suited academic and vocational education pathways — from B.Tech and Polytechnic Diplomas to ITI, NAPS apprenticeships, and NSQF skill certifications — with consent-based parent decision support.
+              <p className="max-w-xl text-base text-[#a1a1aa] leading-relaxed sm:text-[17px]">
+                AI Career Compass helps Indian students compare academic and vocational pathways — B.Tech, Polytechnic Diplomas, ITI, NAPS apprenticeships, and NSQF skill certifications — powered by live Google Gemini AI and consent-based parent sharing.
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link to={user ? '/dashboard' : '/register'}>
                   <Button variant="brand" size="lg" className="px-7">
-                    {user ? 'Go to Dashboard' : 'Start Your Free Exploration'}
+                    {user ? 'Go to Dashboard' : 'Start Free Exploration'}
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 </Link>
                 <Link to="/comparison">
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    className="border-white/25 bg-white/5 text-white hover:bg-white/15 hover:border-white/40"
-                  >
+                  <Button variant="outline" size="lg">
                     <GitCompare className="h-4 w-4" />
-                    Compare Education Pathways
+                    Compare Pathways
                   </Button>
                 </Link>
               </div>
-              <div className="flex flex-wrap gap-x-6 gap-y-2 pt-3 text-xs text-slate-300">
+              <div className="flex flex-wrap gap-x-6 gap-y-2 pt-3 text-xs text-[#8b8b96]">
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-teal-400" /> Real Google Gemini AI
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#34d399]" /> Live Google Gemini AI
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-teal-400" /> Privacy-First Consent Sharing
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#34d399]" /> Privacy-First Consent
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-teal-400" /> Zero Fake Guarantees
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#34d399]" /> Zero Fake Guarantees
                 </span>
               </div>
             </div>
 
-            {/* Hero Right Preview Card */}
-            <div className="lg:col-span-5">
-              <div className="rounded-3xl border border-[#f5c518]/25 bg-[#0b0e16]/85 p-5 backdrop-blur-md shadow-[0_24px_60px_-12px_rgba(0,0,0,0.85)] space-y-4">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-purple/40 text-indigo-100">
-                      <Compass className="h-5 w-5" />
+            {/* Hero Right: Abstract Geometric 3D-Style AI Compass / Neural Constellation + Floating Glass Cards */}
+            <div className="lg:col-span-6 relative flex items-center justify-center min-h-[380px] sm:min-h-[430px]">
+              {/* Orbital Neural AI Compass SVG Backdrop — wider frame so rings & nodes shine around the glass card */}
+              <svg
+                viewBox="0 0 640 500"
+                className="pointer-events-none absolute -inset-x-10 -inset-y-8 h-[calc(100%+4rem)] w-[calc(100%+5rem)]"
+                fill="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <radialGradient id="coreGlow" cx="50%" cy="50%" r="46%">
+                    <stop offset="0%" stopColor="#6366f1" stopOpacity="0.46" />
+                    <stop offset="48%" stopColor="#818cf8" stopOpacity="0.16" />
+                    <stop offset="100%" stopColor="#050507" stopOpacity="0" />
+                  </radialGradient>
+                  <linearGradient id="ringStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="rgba(255,255,255,0.52)" />
+                    <stop offset="50%" stopColor="rgba(129,140,248,0.48)" />
+                    <stop offset="100%" stopColor="rgba(56,189,248,0.18)" />
+                  </linearGradient>
+                  <linearGradient id="prismGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+                    <stop offset="0%" stopColor="#f5f5f7" stopOpacity="0.95" />
+                    <stop offset="50%" stopColor="#a5b4fc" stopOpacity="0.72" />
+                    <stop offset="100%" stopColor="#4f46e5" stopOpacity="0.45" />
+                  </linearGradient>
+                </defs>
+
+                <circle cx="320" cy="250" r="245" fill="url(#coreGlow)" />
+
+                {/* 3D Tilted Orbital Rings extending cleanly around card edges */}
+                <ellipse cx="320" cy="250" rx="285" ry="118" transform="rotate(-17 320 250)" stroke="url(#ringStroke)" strokeWidth="1.25" />
+                <ellipse cx="320" cy="250" rx="242" ry="168" transform="rotate(21 320 250)" stroke="url(#ringStroke)" strokeWidth="1.15" opacity="0.82" />
+                <circle cx="320" cy="250" r="228" stroke="rgba(255,255,255,0.14)" strokeWidth="1" strokeDasharray="3 7" />
+
+                {/* Neural Constellation Lines */}
+                <g stroke="rgba(165,180,252,0.42)" strokeWidth="1">
+                  <line x1="68" y1="158" x2="210" y2="52" />
+                  <line x1="572" y1="138" x2="430" y2="48" />
+                  <line x1="582" y1="336" x2="452" y2="452" />
+                  <line x1="64" y1="348" x2="195" y2="450" />
+                  <line x1="68" y1="158" x2="140" y2="232" />
+                  <line x1="572" y1="138" x2="500" y2="218" />
+                </g>
+
+                {/* Glowing Constellation Nodes orbiting outside card */}
+                <g className="animate-pulse-soft">
+                  <circle cx="68" cy="158" r="10" fill="rgba(199,210,254,0.18)" />
+                  <circle cx="68" cy="158" r="4.5" fill="#e0e7ff" />
+                  <circle cx="572" cy="138" r="11" fill="rgba(56,189,248,0.2)" />
+                  <circle cx="572" cy="138" r="5" fill="#38bdf8" />
+                  <circle cx="582" cy="336" r="10" fill="rgba(129,140,248,0.2)" />
+                  <circle cx="582" cy="336" r="4.5" fill="#818cf8" />
+                  <circle cx="64" cy="348" r="10" fill="rgba(52,211,153,0.2)" />
+                  <circle cx="64" cy="348" r="4.5" fill="#34d399" />
+                  <circle cx="210" cy="52" r="3.5" fill="#f5f5f7" />
+                  <circle cx="430" cy="48" r="3.5" fill="#c7d2fe" />
+                  <circle cx="452" cy="452" r="3.5" fill="#38bdf8" />
+                  <circle cx="195" cy="450" r="3.5" fill="#c7d2fe" />
+                </g>
+              </svg>
+
+              {/* Floating Frosted Glass Workspace Cards */}
+              <div className="relative z-10 w-full max-w-md space-y-3">
+                {/* Main Floating Card */}
+                <div className="glass-panel rounded-3xl p-5 space-y-4 animate-float-slow">
+                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.14] bg-white/[0.06] text-[#c7d2fe]">
+                        <Compass className="h-4.5 w-4.5" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-[#f5f5f7]">Career Compass OS</p>
+                        <p className="text-[11px] text-[#8b8b96]">Student & Family Workspace</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-sm font-bold text-white">Sample Platform Journey</p>
-                      <p className="text-[11px] text-slate-300">Student + Family Decision Workspace</p>
+                    <Badge variant="purple">Live AI</Badge>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {[
+                      { label: 'Self-Check', val: '24 Questions', icon: <Brain className="h-4 w-4 text-[#38bdf8]" /> },
+                      { label: 'Official Tracks', val: '5 Pathways', icon: <GraduationCap className="h-4 w-4 text-[#a5b4fc]" /> },
+                      { label: 'AI Mentor', val: 'Gemini Chat', icon: <Bot className="h-4 w-4 text-[#34d399]" /> },
+                      { label: 'Summary', val: 'PDF Export', icon: <FileDown className="h-4 w-4 text-[#fbbf24]" /> },
+                    ].map((tile) => (
+                      <div
+                        key={tile.label}
+                        className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3.5 transition-colors hover:border-white/[0.15]"
+                      >
+                        <div className="mb-2">{tile.icon}</div>
+                        <p className="text-[13px] font-semibold text-[#f5f5f7]">{tile.val}</p>
+                        <p className="text-[11px] text-[#8b8b96]">{tile.label}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="rounded-2xl border border-white/[0.07] bg-black/35 p-3.5 space-y-2.5">
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="font-medium text-[#d4d4d8]">Pathway Mobility</span>
+                      <span className="text-[#6ee7b7] font-medium">NSQF / NCrF</span>
+                    </div>
+                    <div className="flex items-center justify-between text-[11px] gap-1.5">
+                      <span className="rounded-lg border border-white/[0.08] bg-white/[0.05] px-2.5 py-1.5 text-[#d4d4d8]">ITI (CTS)</span>
+                      <ArrowRight className="h-3 w-3 shrink-0 text-[#71717a]" />
+                      <span className="rounded-lg border border-white/[0.08] bg-white/[0.05] px-2.5 py-1.5 text-[#d4d4d8]">Diploma</span>
+                      <ArrowRight className="h-3 w-3 shrink-0 text-[#71717a]" />
+                      <span className="rounded-lg border border-[#818cf8]/40 bg-[#6366f1]/20 px-2.5 py-1.5 font-semibold text-[#e0e7ff]">Degree / Career</span>
                     </div>
                   </div>
-                  <Badge variant="purple" className="bg-[#f5c518]/20 text-[#fde047] border-[#f5c518]/40">
-                    Live Demo
-                  </Badge>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
-                  {[
-                    { label: 'Aptitude & Interest', val: '24 Questions', icon: <Brain className="h-4 w-4 text-sky-300" /> },
-                    { label: 'Pathway Routes', val: '5 Official Tracks', icon: <GraduationCap className="h-4 w-4 text-indigo-300" /> },
-                    { label: 'AI Mentorship', val: 'Gemini Chatbot', icon: <Bot className="h-4 w-4 text-teal-300" /> },
-                    { label: 'PDF Summary', val: 'Exportable Report', icon: <FileDown className="h-4 w-4 text-amber-300" /> },
-                  ].map((tile) => (
-                    <div key={tile.label} className="rounded-2xl border border-white/10 bg-navy-950/50 p-3.5">
-                      <div className="mb-2">{tile.icon}</div>
-                      <p className="text-sm font-bold text-white">{tile.val}</p>
-                      <p className="text-[11px] text-slate-300">{tile.label}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="rounded-2xl border border-white/10 bg-navy-950/60 p-4 space-y-2.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-indigo-200">Pathway Mobility Example</span>
-                    <span className="text-teal-300">NSQF / NCrF Aligned</span>
+                {/* Subtle Floating Pill Row */}
+                <div className="flex items-center justify-between gap-2 px-1">
+                  <div className="glass-panel rounded-2xl px-3.5 py-2 flex items-center gap-2 text-[11px] text-[#d4d4d8]">
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#34d399]" />
+                    <span>Consent-based parent view</span>
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-slate-300 gap-1">
-                    <span className="rounded-lg bg-white/10 px-2.5 py-1.5 font-medium">ITI (CTS)</span>
-                    <ArrowRight className="h-3 w-3 shrink-0 text-slate-400" />
-                    <span className="rounded-lg bg-white/10 px-2.5 py-1.5 font-medium">Diploma</span>
-                    <ArrowRight className="h-3 w-3 shrink-0 text-slate-400" />
-                    <span className="rounded-lg bg-[#f5c518]/20 border border-[#f5c518]/40 px-2.5 py-1.5 font-semibold text-[#fde047]">B.Tech / Career</span>
+                  <div className="glass-panel rounded-2xl px-3.5 py-2 flex items-center gap-2 text-[11px] text-[#c7d2fe]">
+                    <Sparkles className="h-3.5 w-3.5 text-[#818cf8]" />
+                    <span>Gemini 3.5 Flash</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
-                    Different educational routes can lead to similar respected careers — hands-on vocational tracks keep upward mobility open.
-                  </p>
                 </div>
               </div>
             </div>
@@ -365,7 +381,9 @@ export function LandingPage() {
               <Card key={pathway.id} className="flex flex-col p-6">
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <Badge variant="navy">{pathway.pathwayType}</Badge>
-                  <span className="text-xs font-semibold text-slate-500">{pathway.typicalDuration}</span>
+                  <span className="text-xs font-medium text-slate-500 text-right shrink-0">
+                    {pathway.typicalDuration.replace(/\s*\([^)]*\)/, '')}
+                  </span>
                 </div>
                 <h3 className="font-display text-base font-bold text-navy-900">{pathway.title}</h3>
                 <p className="mt-1 text-xs font-medium text-brand-purple">{pathway.governingBody}</p>

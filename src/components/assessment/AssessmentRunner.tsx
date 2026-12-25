@@ -342,7 +342,7 @@ export function AssessmentRunner({ type, title, subtitle, nextLink, nextLabel }:
                       labelFormatter={(_label, payload) => payload?.[0]?.payload?.fullDomain ?? ''}
                       contentStyle={{ borderRadius: '12px', border: '1px solid #e2e8f0', fontSize: '12px' }}
                     />
-                    <Bar dataKey="score" radius={[8, 8, 0, 0]} fill="#f5c518" />
+                    <Bar dataKey="score" radius={[8, 8, 0, 0]} fill="#818cf8" />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

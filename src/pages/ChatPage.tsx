@@ -25,7 +25,7 @@ function renderInlineBold(text: string): React.ReactNode[] {
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
-        <strong key={idx} className="font-bold text-[#fde047]">
+        <strong key={idx} className="font-semibold text-[#c7d2fe]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -163,7 +163,7 @@ export function ChatPage() {
         <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-slate-50/50">
           {chatMessages.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center px-4">
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#f5c518]/45 bg-gradient-to-br from-[#1b2231] to-[#0a0d14] text-[#f5c518] shadow-glow">
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#818cf8]/35 bg-gradient-to-br from-[#6366f1]/25 to-[#0c0c12] text-[#c7d2fe] shadow-glow">
                 <Bot className="h-7 w-7" />
               </div>
               <h3 className="font-display text-lg font-bold text-navy-900">
@@ -195,21 +195,21 @@ export function ChatPage() {
                     className={`flex items-start gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}
                   >
                     {!isUser && (
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#f5c518]/40 bg-[#141925] text-[#f5c518]">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/[0.12] bg-[#14141c] text-[#a5b4fc]">
                         <Bot className="h-4 w-4" />
                       </div>
                     )}
                     <div
                       className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                         isUser
-                          ? 'bg-[#f5c518] text-[#06070a] font-medium rounded-tr-sm whitespace-pre-wrap shadow-glow-sm'
-                          : 'bg-[#121722] border border-[#263044] text-slate-100 shadow-sm rounded-tl-sm'
+                          ? 'bg-[#f5f5f7] text-[#050507] font-medium rounded-tr-sm whitespace-pre-wrap shadow-soft'
+                          : 'bg-[#101016] border border-white/[0.09] text-[#e4e4e7] shadow-sm rounded-tl-sm'
                       }`}
                     >
                       {isUser ? msg.content : <FormattedMessage content={msg.content} />}
                       <div
                         className={`mt-1.5 flex items-center gap-2 text-[10px] ${
-                          isUser ? 'text-[#06070a]/70 justify-end' : 'text-slate-400'
+                          isUser ? 'text-[#050507]/60 justify-end' : 'text-[#71717a]'
                         }`}
                       >
                         <span>{formatTime(msg.created_at)}</span>
@@ -227,10 +227,10 @@ export function ChatPage() {
 
               {sending && (
                 <div className="flex items-start gap-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#f5c518]/40 bg-[#141925] text-[#f5c518]">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/[0.12] bg-[#14141c] text-[#a5b4fc]">
                     <Bot className="h-4 w-4" />
                   </div>
-                  <div className="rounded-2xl border border-[#263044] bg-[#121722] px-4 py-3 text-sm text-slate-300 flex items-center gap-2 shadow-sm">
+                  <div className="rounded-2xl border border-white/[0.09] bg-[#101016] px-4 py-3 text-sm text-[#d4d4d8] flex items-center gap-2 shadow-sm">
                     <Loader2 className="h-4 w-4 animate-spin text-brand-purple" />
                     Thinking with Gemini AI...
                   </div>

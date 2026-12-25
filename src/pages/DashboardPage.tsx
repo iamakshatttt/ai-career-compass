@@ -240,7 +240,7 @@ export function DashboardPage() {
             {chartData.length > 0 ? (
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={chartData} margin={{ top: 8, right: 12, left: -18, bottom: 24 }}>
+                  <BarChart data={chartData} margin={{ top: 8, right: 12, left: 6, bottom: 28 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
                     <XAxis
                       dataKey="name"
@@ -259,7 +259,7 @@ export function DashboardPage() {
                         fontSize: '12px',
                       }}
                     />
-                    <Bar dataKey="score" radius={[6, 6, 0, 0]} fill="#f5c518" />
+                    <Bar dataKey="score" radius={[6, 6, 0, 0]} fill="#818cf8" />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

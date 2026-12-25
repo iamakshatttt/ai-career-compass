@@ -20,9 +20,9 @@ import type { SkillGapItem } from '@/types';
 import { cn } from '@/lib/utils';
 
 const STATUS_COLORS: Record<string, string> = {
-  existing: '#2dd4bf',
-  missing: '#f87171',
-  recommended: '#f5c518',
+  existing: '#34d399',
+  missing: '#fb7185',
+  recommended: '#818cf8',
 };
 
 export function SkillGapPage() {

@@ -14,12 +14,12 @@ export function Progress({ value, className, indicatorClassName, ...props }: Pro
       aria-valuenow={Math.round(safeValue)}
       aria-valuemin={0}
       aria-valuemax={100}
-      className={cn('relative h-2.5 w-full overflow-hidden rounded-full bg-[#1e2636]', className)}
+      className={cn('relative h-2 w-full overflow-hidden rounded-full bg-white/[0.08]', className)}
       {...props}
     >
       <div
         className={cn(
-          'h-full rounded-full bg-gradient-to-r from-[#f5c518] via-[#facc15] to-[#eab308] shadow-[0_0_12px_rgba(245,197,24,0.45)] transition-all duration-500 ease-out',
+          'h-full rounded-full bg-gradient-to-r from-[#6366f1] via-[#818cf8] to-[#38bdf8] transition-all duration-500 ease-out',
           indicatorClassName
         )}
         style={{ width: `${safeValue}%` }}
@@ -45,14 +45,14 @@ export function Switch({ checked, onCheckedChange, disabled, label }: SwitchProp
       disabled={disabled}
       onClick={() => onCheckedChange(!checked)}
       className={cn(
-        'relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c518]/50 disabled:cursor-not-allowed disabled:opacity-50',
-        checked ? 'bg-[#f5c518] border-[#facc15]' : 'bg-[#1e2636] border-[#334057]'
+        'relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#818cf8]/50 disabled:cursor-not-allowed disabled:opacity-50',
+        checked ? 'bg-[#6366f1] border-[#818cf8]' : 'bg-white/[0.08] border-white/[0.15]'
       )}
     >
       <span
         className={cn(
-          'inline-block h-4 w-4 transform rounded-full shadow transition-transform',
-          checked ? 'translate-x-6 bg-[#06070a]' : 'translate-x-1 bg-slate-300'
+          'inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform',
+          checked ? 'translate-x-6' : 'translate-x-1'
         )}
       />
     </button>
