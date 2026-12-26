@@ -4,6 +4,7 @@ import { CareerDataProvider } from '@/contexts/CareerDataContext';
 import { CustomCursor } from '@/components/common/CustomCursor';
 import { GalaxyBackground } from '@/components/common/GalaxyBackground';
 import { SoundEffects } from '@/components/common/SoundEffects';
+import { FloatingRobo } from '@/components/common/FloatingRobo';
 
 import { LandingPage } from '@/pages/LandingPage';
 import { RegisterPage } from '@/pages/RegisterPage';
@@ -32,6 +33,7 @@ export default function App() {
         <div className="relative z-10 min-h-screen">
           <BrowserRouter>
             <SoundEffects />
+            <FloatingRobo />
             <Routes>
             {/* 1. Landing Page */}
             <Route path="/" element={<LandingPage />} />
